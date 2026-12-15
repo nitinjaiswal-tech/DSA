@@ -4,15 +4,11 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
+
 class Solution:
-    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:
-        if p is None and q is None:
+    def isSameTree(self, a, b):
+        if not a and not b:
             return True
-
-        if p is None or q is None:
+        if not a or not b or a.val != b.val:
             return False
-
-        if p.val != q.val:
-            return False
-
-        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)
+        return self.isSameTree(a.left, b.left) and self.isSameTree(a.right, b.right)
